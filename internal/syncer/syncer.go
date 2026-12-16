@@ -149,18 +149,18 @@ func Series(b *brew.Brew) []remotewrite.Series {
 		return remotewrite.Series{Labels: labels(name, b), Points: []remotewrite.Point{{Value: v, TsMs: end}}}
 	}
 	out := []remotewrite.Series{
-		summary("caparao_brew_yield_grams", b.YieldG),
-		summary("caparao_brew_dose_grams", b.DoseG),
-		summary("caparao_brew_ratio", b.YieldG/b.DoseG), // dose_g > 0 by validation
-		summary("caparao_brew_duration_seconds", float64(b.EndedAtMs-b.StartedAtMs)/1000),
-		summary("caparao_brew_flow_avg_grams_per_second", b.FlowAvgGps),
+		summary("catucai_brew_yield_grams", b.YieldG),
+		summary("catucai_brew_dose_grams", b.DoseG),
+		summary("catucai_brew_ratio", b.YieldG/b.DoseG), // dose_g > 0 by validation
+		summary("catucai_brew_duration_seconds", float64(b.EndedAtMs-b.StartedAtMs)/1000),
+		summary("catucai_brew_flow_avg_grams_per_second", b.FlowAvgGps),
 	}
 	if b.Mode == "espresso" && b.TimeToFirstDropS != nil {
-		out = append(out, summary("caparao_brew_time_to_first_drop_seconds", *b.TimeToFirstDropS))
+		out = append(out, summary("catucai_brew_time_to_first_drop_seconds", *b.TimeToFirstDropS))
 	}
 	if len(b.Samples) > 0 {
-		weight := remotewrite.Series{Labels: labels("caparao_brew_weight_grams", b)}
-		flow := remotewrite.Series{Labels: labels("caparao_brew_flow_grams_per_second", b)}
+		weight := remotewrite.Series{Labels: labels("catucai_brew_weight_grams", b)}
+		flow := remotewrite.Series{Labels: labels("catucai_brew_flow_grams_per_second", b)}
 		for _, sm := range b.Samples {
 			ts := b.StartedAtMs + sm.TMs
 			weight.Points = append(weight.Points, remotewrite.Point{Value: sm.WeightG, TsMs: ts})

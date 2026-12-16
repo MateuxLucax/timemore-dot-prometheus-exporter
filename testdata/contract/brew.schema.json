@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.com/caparao/brew.schema.json",
-  "title": "Caparao brew upload",
+  "$id": "https://example.com/catucai/brew.schema.json",
+  "title": "Catucai brew upload",
   "description": "Body of POST /api/v1/brews. One rule is not expressible here: ended_at_ms must be greater than started_at_ms.",
   "type": "object",
   "additionalProperties": false,

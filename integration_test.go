@@ -191,16 +191,16 @@ func TestIntegration(t *testing.T) {
 
 	check := func(t *testing.T) {
 		t.Helper()
-		got := query(t, prom, fmt.Sprintf(`{__name__=~"caparao_brew_.*",id=%q,mode="espresso"}[2h]`, id), time.Now().UnixMilli())
+		got := query(t, prom, fmt.Sprintf(`{__name__=~"catucai_brew_.*",id=%q,mode="espresso"}[2h]`, id), time.Now().UnixMilli())
 		want := map[string][]itPoint{
-			"caparao_brew_yield_grams":                {{end, 36.4}},
-			"caparao_brew_dose_grams":                 {{end, 18}},
-			"caparao_brew_ratio":                      {{end, 36.4 / 18}},
-			"caparao_brew_duration_seconds":           {{end, 28.6}},
-			"caparao_brew_time_to_first_drop_seconds": {{end, 6.2}},
-			"caparao_brew_flow_avg_grams_per_second":  {{end, 1.3}},
-			"caparao_brew_weight_grams":               {{start, 0}, {start + 6200, 0.4}, {start + 15000, 17.9}, {end, 36.4}},
-			"caparao_brew_flow_grams_per_second":      {{start, 0}, {start + 6200, 0.3}, {start + 15000, 2.1}, {end, 1.1}},
+			"catucai_brew_yield_grams":                {{end, 36.4}},
+			"catucai_brew_dose_grams":                 {{end, 18}},
+			"catucai_brew_ratio":                      {{end, 36.4 / 18}},
+			"catucai_brew_duration_seconds":           {{end, 28.6}},
+			"catucai_brew_time_to_first_drop_seconds": {{end, 6.2}},
+			"catucai_brew_flow_avg_grams_per_second":  {{end, 1.3}},
+			"catucai_brew_weight_grams":               {{start, 0}, {start + 6200, 0.4}, {start + 15000, 17.9}, {end, 36.4}},
+			"catucai_brew_flow_grams_per_second":      {{start, 0}, {start + 6200, 0.3}, {start + 15000, 2.1}, {end, 1.1}},
 		}
 		if !reflect.DeepEqual(got, want) {
 			t.Errorf("stored:\n%+v\nwant:\n%+v", got, want)
@@ -267,15 +267,15 @@ func TestIntegration(t *testing.T) {
 		if out, err := run(t, bin, env, "sync"); err != nil || !strings.Contains(out, "sent 1, rejected 0") {
 			t.Fatalf("sync: %v\n%s", err, out)
 		}
-		got := query(t, prom, fmt.Sprintf(`{__name__=~"caparao_brew_.*",id=%q}[2h]`, id), time.Now().UnixMilli())
+		got := query(t, prom, fmt.Sprintf(`{__name__=~"catucai_brew_.*",id=%q}[2h]`, id), time.Now().UnixMilli())
 		want := map[string][]itPoint{
-			"caparao_brew_yield_grams":               {{end, 300}},
-			"caparao_brew_dose_grams":                {{end, 20}},
-			"caparao_brew_ratio":                     {{end, 15}},
-			"caparao_brew_duration_seconds":          {{end, 240}},
-			"caparao_brew_flow_avg_grams_per_second": {{end, 1.3}},
-			"caparao_brew_weight_grams":              {{start, 0}, {start + 4000, 100}},
-			"caparao_brew_flow_grams_per_second":     {{start, 0}, {start + 4000, 25}},
+			"catucai_brew_yield_grams":               {{end, 300}},
+			"catucai_brew_dose_grams":                {{end, 20}},
+			"catucai_brew_ratio":                     {{end, 15}},
+			"catucai_brew_duration_seconds":          {{end, 240}},
+			"catucai_brew_flow_avg_grams_per_second": {{end, 1.3}},
+			"catucai_brew_weight_grams":              {{start, 0}, {start + 4000, 100}},
+			"catucai_brew_flow_grams_per_second":     {{start, 0}, {start + 4000, 25}},
 		}
 		if !reflect.DeepEqual(got, want) {
 			t.Errorf("stored:\n%+v\nwant:\n%+v", got, want)

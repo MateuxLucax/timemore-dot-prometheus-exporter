@@ -1,4 +1,4 @@
-// Package brew validates upload bodies against the contract in testdata/contract (a copy of caparao/contract).
+// Package brew validates upload bodies against the contract in testdata/contract (a copy of catucai/contract).
 // It validates testdata/contract: every file in valid/ and invalid/ exercises these rules.
 package brew
 
@@ -35,7 +35,7 @@ type Brew struct {
 	FlowAvgGps       float64  `json:"flow_avg_gps"`
 	FlowPeakGps      float64  `json:"flow_peak_gps"`
 	Interrupted      bool     `json:"interrupted"`
-	// Optional brew notes (MateuxLucax/caparao#105); left out of the body when unset.
+	// Optional brew notes (MateuxLucax/catucai#105); left out of the body when unset.
 	RecipeName *string  `json:"recipe_name,omitempty"`
 	Coffee     *string  `json:"coffee,omitempty"`
 	Grind      *string  `json:"grind,omitempty"`

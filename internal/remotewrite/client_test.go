@@ -121,9 +121,9 @@ func TestEncodeKnownBytes(t *testing.T) {
 
 func TestEncodeRoundTrip(t *testing.T) {
 	in := []Series{
-		{Labels: []Label{{"__name__", "caparao_brew_weight_grams"}, {"id", "0f8e1c2a-5b7d-4c3e-9a10-2f6d8b4e7c91"}, {"mode", "espresso"}},
+		{Labels: []Label{{"__name__", "catucai_brew_weight_grams"}, {"id", "0f8e1c2a-5b7d-4c3e-9a10-2f6d8b4e7c91"}, {"mode", "espresso"}},
 			Points: []Point{{0, 1792931400000}, {-0.3, 1792931406200}, {36.4, 1792931428600}}},
-		{Labels: []Label{{"__name__", "caparao_brew_ratio"}, {"mode", "filter"}}, Points: []Point{{16.6666, 1}}},
+		{Labels: []Label{{"__name__", "catucai_brew_ratio"}, {"mode", "filter"}}, Points: []Point{{16.6666, 1}}},
 	}
 	raw, err := snappy.Decode(nil, Encode(in))
 	if err != nil {

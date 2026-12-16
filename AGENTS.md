@@ -1,12 +1,12 @@
 # AGENTS.md
 
-Timemore Dot Prometheus Exporter: the server for the Caparaó app, receiving brews over HTTP,
+Timemore Dot Prometheus Exporter: the server for the Catucaí app, receiving brews over HTTP,
 storing them in SQLite, and shipping them to Prometheus via remote write.
 
 ## Contract
 
 - `testdata/contract` is the canonical upload contract (issues #11-#15, esp. #15). A change
-  there requires the Caparaó app to bump its pin (`scripts/exporter.sh` there) and update itself.
+  there requires the Catucaí app to bump its pin (`scripts/exporter.sh` there) and update itself.
 - SQLite is the source of truth; 2xx only after commit. Remote write keeps original timestamps
   (summaries at brew end, curve at `started_at_ms + t_ms`), 30-day out-of-order window.
 - Labels: `mode` and `id` only, no others (cardinality). Each brew makes 7-8 short-lived series.

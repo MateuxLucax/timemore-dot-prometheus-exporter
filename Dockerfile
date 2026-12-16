@@ -14,7 +14,7 @@ COPY --from=build /timemore-dot-prometheus-exporter /timemore-dot-prometheus-exp
 # Owned by nonroot so a named volume mounted here is writable.
 COPY --from=build --chown=65532:65532 /data /data
 USER nonroot:nonroot
-ENV DB_PATH=/data/caparao.db
+ENV DB_PATH=/data/catucai.db
 VOLUME /data
 EXPOSE 8080
 ENTRYPOINT ["/timemore-dot-prometheus-exporter"]

@@ -140,7 +140,7 @@ func TestReplacedBrewIsResent(t *testing.T) {
 	if res, err := sy.Run(ctx); err != nil || res.Sent != 1 {
 		t.Fatalf("resend after replace = %+v, %v", res, err)
 	}
-	if fp.points["caparao_brew_yield_grams "+b.ID+" 1792931428600"] != 2 {
+	if fp.points["catucai_brew_yield_grams "+b.ID+" 1792931428600"] != 2 {
 		t.Errorf("summary not re-sent: %v", fp.points)
 	}
 }
@@ -168,12 +168,12 @@ func TestRejectedBrewIsRecordedAndOthersStillSent(t *testing.T) {
 func TestPartialRejectionSendsGoodSeries(t *testing.T) {
 	st, fp, sy, _ := setup(t)
 	b := contract(t, "espresso.json")
-	fp.reject = func(s remotewrite.Series) bool { return labelValue(s, "__name__") == "caparao_brew_yield_grams" }
+	fp.reject = func(s remotewrite.Series) bool { return labelValue(s, "__name__") == "catucai_brew_yield_grams" }
 	st.Upsert(t.Context(), b)
 	if res, _ := sy.Run(t.Context()); res.Rejected != 1 {
 		t.Fatalf("res = %+v", res)
 	}
-	if fp.points["caparao_brew_weight_grams "+b.ID+" 1792931428600"] != 1 {
+	if fp.points["catucai_brew_weight_grams "+b.ID+" 1792931428600"] != 1 {
 		t.Errorf("curve should still be written: %v", fp.points)
 	}
 }
@@ -200,25 +200,25 @@ func TestSeriesTimestamps(t *testing.T) {
 	}
 	end := b.EndedAtMs
 	for name, v := range map[string]float64{
-		"caparao_brew_yield_grams": 36.4, "caparao_brew_dose_grams": 18, "caparao_brew_ratio": 36.4 / 18,
-		"caparao_brew_duration_seconds": 28.6, "caparao_brew_time_to_first_drop_seconds": 6.2,
-		"caparao_brew_flow_avg_grams_per_second": 1.3,
+		"catucai_brew_yield_grams": 36.4, "catucai_brew_dose_grams": 18, "catucai_brew_ratio": 36.4 / 18,
+		"catucai_brew_duration_seconds": 28.6, "catucai_brew_time_to_first_drop_seconds": 6.2,
+		"catucai_brew_flow_avg_grams_per_second": 1.3,
 	} {
 		if p := got[name]; len(p) != 1 || p[0].TsMs != end || p[0].Value != v {
 			t.Errorf("%s = %+v, want %v at %d", name, p, v, end)
 		}
 	}
-	w := got["caparao_brew_weight_grams"]
+	w := got["catucai_brew_weight_grams"]
 	if len(w) != 4 || w[1].TsMs != b.StartedAtMs+6200 || w[1].Value != 0.4 || w[3].TsMs != end {
 		t.Errorf("weight curve = %+v", w)
 	}
-	if f := got["caparao_brew_flow_grams_per_second"]; len(f) != 4 || f[2].Value != 2.1 {
+	if f := got["catucai_brew_flow_grams_per_second"]; len(f) != 4 || f[2].Value != 2.1 {
 		t.Errorf("flow curve = %+v", f)
 	}
 
 	fb := contract(t, "filter.json")
 	for _, s := range Series(fb) {
-		if labelValue(s, "__name__") == "caparao_brew_time_to_first_drop_seconds" {
+		if labelValue(s, "__name__") == "catucai_brew_time_to_first_drop_seconds" {
 			t.Error("filter brews have no time to first drop")
 		}
 	}
@@ -238,25 +238,25 @@ func TestFrenchPressSeries(t *testing.T) {
 		if labelValue(s, "mode") != "french_press" || labelValue(s, "id") != b.ID || len(s.Labels) != 3 {
 			t.Errorf("labels = %+v", s.Labels)
 		}
-		if name := labelValue(s, "__name__"); name == "caparao_brew_time_to_first_drop_seconds" {
+		if name := labelValue(s, "__name__"); name == "catucai_brew_time_to_first_drop_seconds" {
 			t.Errorf("french press must not carry a first-drop series")
 		}
 		got[labelValue(s, "__name__")] = s.Points
 	}
 	end := b.EndedAtMs
 	for name, v := range map[string]float64{
-		"caparao_brew_yield_grams": 300, "caparao_brew_dose_grams": 20, "caparao_brew_ratio": 15,
-		"caparao_brew_duration_seconds": 240, "caparao_brew_flow_avg_grams_per_second": 1.3,
+		"catucai_brew_yield_grams": 300, "catucai_brew_dose_grams": 20, "catucai_brew_ratio": 15,
+		"catucai_brew_duration_seconds": 240, "catucai_brew_flow_avg_grams_per_second": 1.3,
 	} {
 		if p := got[name]; len(p) != 1 || p[0].TsMs != end || p[0].Value != v {
 			t.Errorf("%s = %+v, want %v at %d", name, p, v, end)
 		}
 	}
-	if w := got["caparao_brew_weight_grams"]; len(w) != 2 || w[0].TsMs != b.StartedAtMs || w[0].Value != 0 ||
+	if w := got["catucai_brew_weight_grams"]; len(w) != 2 || w[0].TsMs != b.StartedAtMs || w[0].Value != 0 ||
 		w[1].TsMs != b.StartedAtMs+4000 || w[1].Value != 100 {
 		t.Errorf("weight curve = %+v", w)
 	}
-	if f := got["caparao_brew_flow_grams_per_second"]; len(f) != 2 || f[1].Value != 25 {
+	if f := got["catucai_brew_flow_grams_per_second"]; len(f) != 2 || f[1].Value != 25 {
 		t.Errorf("flow curve = %+v", f)
 	}
 }

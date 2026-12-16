@@ -1,4 +1,4 @@
-// Command timemore-dot-prometheus-exporter receives brews from the Caparaó Android app,
+// Command timemore-dot-prometheus-exporter receives brews from the Catucaí Android app,
 // stores them in SQLite (the source of truth) and copies them to Prometheus with the
 // remote write 1.0 protocol, keeping each brew's original timestamps.
 //
@@ -52,7 +52,7 @@ func main() {
 	if err != nil {
 		logger.Fatalf("REMOTE_WRITE_URL: %v", err)
 	}
-	dbPath := envOr("DB_PATH", "/data/caparao.db")
+	dbPath := envOr("DB_PATH", "/data/catucai.db")
 	interval, err := time.ParseDuration(envOr("SYNC_INTERVAL", "15m"))
 	if err != nil || interval <= 0 {
 		logger.Fatalf("SYNC_INTERVAL must be a positive duration such as 15m: %q", os.Getenv("SYNC_INTERVAL"))

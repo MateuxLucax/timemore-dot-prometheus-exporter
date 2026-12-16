@@ -1,8 +1,8 @@
 {
-  "uid": "caparao-brews",
-  "title": "Caparaó brews",
+  "uid": "catucai-brews",
+  "title": "Catucaí brews",
   "tags": [
-    "caparao"
+    "catucai"
   ],
   "timezone": "browser",
   "schemaVersion": 41,
@@ -35,7 +35,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (mode) (count_over_time(caparao_brew_yield_grams{mode=~\"$mode\"}[1d]))",
+          "expr": "sum by (mode) (count_over_time(catucai_brew_yield_grams{mode=~\"$mode\"}[1d]))",
           "legendFormat": "{{mode}}",
           "interval": "1d"
         }
@@ -84,7 +84,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "max by (mode) (last_over_time(caparao_brew_yield_grams{mode=~\"$mode\"}[$__interval]))",
+          "expr": "max by (mode) (last_over_time(catucai_brew_yield_grams{mode=~\"$mode\"}[$__interval]))",
           "legendFormat": "yield {{mode}}"
         },
         {
@@ -93,7 +93,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "max by (mode) (last_over_time(caparao_brew_dose_grams{mode=~\"$mode\"}[$__interval]))",
+          "expr": "max by (mode) (last_over_time(catucai_brew_dose_grams{mode=~\"$mode\"}[$__interval]))",
           "legendFormat": "dose {{mode}}"
         }
       ],
@@ -141,7 +141,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "max by (mode) (last_over_time(caparao_brew_ratio{mode=~\"$mode\"}[$__interval]))",
+          "expr": "max by (mode) (last_over_time(catucai_brew_ratio{mode=~\"$mode\"}[$__interval]))",
           "legendFormat": "{{mode}}"
         }
       ],
@@ -189,7 +189,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "max by (mode) (last_over_time(caparao_brew_duration_seconds{mode=~\"$mode\"}[$__interval]))",
+          "expr": "max by (mode) (last_over_time(catucai_brew_duration_seconds{mode=~\"$mode\"}[$__interval]))",
           "legendFormat": "{{mode}}"
         },
         {
@@ -198,7 +198,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "max by (mode) (last_over_time(caparao_brew_time_to_first_drop_seconds{mode=~\"$mode\"}[$__interval]))",
+          "expr": "max by (mode) (last_over_time(catucai_brew_time_to_first_drop_seconds{mode=~\"$mode\"}[$__interval]))",
           "legendFormat": "first drop {{mode}}"
         }
       ],
@@ -246,7 +246,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "caparao_brew_weight_grams{mode=~\"$mode\",id=~\"$id\"}",
+          "expr": "catucai_brew_weight_grams{mode=~\"$mode\",id=~\"$id\"}",
           "legendFormat": "{{mode}} {{id}}"
         }
       ],
@@ -295,7 +295,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "caparao_brew_flow_grams_per_second{mode=~\"$mode\",id=~\"$id\"}",
+          "expr": "catucai_brew_flow_grams_per_second{mode=~\"$mode\",id=~\"$id\"}",
           "legendFormat": "{{mode}} {{id}}"
         }
       ],
@@ -352,7 +352,7 @@
           "uid": "prometheus"
         },
         "query": {
-          "query": "label_values(caparao_brew_yield_grams{mode=~\"$mode\"}, id)",
+          "query": "label_values(catucai_brew_yield_grams{mode=~\"$mode\"}, id)",
           "refId": "id"
         },
         "refresh": 2,

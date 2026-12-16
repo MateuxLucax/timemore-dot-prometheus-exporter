@@ -6,7 +6,7 @@
 ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=Prometheus&logoColor=white)
 ![Grafana](https://img.shields.io/badge/grafana-%23F46800.svg?style=for-the-badge&logo=grafana&logoColor=white)
 
-The server for the [Caparaó](https://github.com/MateuxLucax/caparao) Android app, which records
+The server for the [Catucaí](https://github.com/MateuxLucax/catucai) Android app, which records
 espresso, filter and French press brews from a Timemore scale. It receives each brew over HTTP,
 stores it in SQLite, and copies it to Prometheus with the
 [remote write](https://prometheus.io/docs/specs/prw/remote_write_spec/) 1.0 protocol, keeping
@@ -14,7 +14,7 @@ the brew's original timestamps.
 
 ```mermaid
 flowchart LR
-    scale["Timemore scale"] -->|BLE| app["Caparaó<br/>(Android app)"]
+    scale["Timemore scale"] -->|BLE| app["Catucaí<br/>(Android app)"]
     app -->|"POST /api/v1/brews"| api["this server: API"]
     api -->|"upsert, commit, then 2xx"| db[("SQLite")]
     db --> sync["this server: sync loop<br/>every 15 min"]
@@ -27,8 +27,8 @@ Prometheus has not seen yet and only then advances its per-brew checkpoint.
 
 ## API
 
-The wire format is the Caparaó upload contract, which is canonical in [`testdata/contract`](testdata/contract)
-(see its [README](testdata/contract/README.md)). A contract change starts here; the Caparaó app
+The wire format is the Catucaí upload contract, which is canonical in [`testdata/contract`](testdata/contract)
+(see its [README](testdata/contract/README.md)). A contract change starts here; the Catucaí app
 then bumps its pinned commit and updates itself to match.
 
 | Request | Auth | Answer |
@@ -48,22 +48,22 @@ why, see the [labels decision](https://github.com/MateuxLucax/timemore-dot-prome
 
 | Metric | Timestamp | |
 |--------|-----------|---|
-| `caparao_brew_yield_grams` | brew end | |
-| `caparao_brew_dose_grams` | brew end | |
-| `caparao_brew_ratio` | brew end | yield / dose |
-| `caparao_brew_duration_seconds` | brew end | end - start |
-| `caparao_brew_time_to_first_drop_seconds` | brew end | espresso only (filter and French press have no first drop) |
-| `caparao_brew_flow_avg_grams_per_second` | brew end | |
-| `caparao_brew_weight_grams` | each sample (`started_at_ms + t_ms`) | the curve |
-| `caparao_brew_flow_grams_per_second` | each sample | the curve |
+| `catucai_brew_yield_grams` | brew end | |
+| `catucai_brew_dose_grams` | brew end | |
+| `catucai_brew_ratio` | brew end | yield / dose |
+| `catucai_brew_duration_seconds` | brew end | end - start |
+| `catucai_brew_time_to_first_drop_seconds` | brew end | espresso only (filter and French press have no first drop) |
+| `catucai_brew_flow_avg_grams_per_second` | brew end | |
+| `catucai_brew_weight_grams` | each sample (`started_at_ms + t_ms`) | the curve |
+| `catucai_brew_flow_grams_per_second` | each sample | the curve |
 
 Example queries:
 
 ```promql
 # Brews per day
-sum by (mode) (count_over_time(caparao_brew_yield_grams[1d]))
+sum by (mode) (count_over_time(catucai_brew_yield_grams[1d]))
 # Average espresso ratio over the last week
-avg_over_time(caparao_brew_ratio{mode="espresso"}[7d])
+avg_over_time(catucai_brew_ratio{mode="espresso"}[7d])
 ```
 
 ## Configuration
@@ -73,7 +73,7 @@ avg_over_time(caparao_brew_ratio{mode="espresso"}[7d])
 | `AUTH_TOKEN` | (required) | Bearer token the app sends. Use a long random value (`openssl rand -hex 32`); shorter than 32 characters logs a warning (fine for `dev-token` in development). |
 | `REMOTE_WRITE_URL` | (required) | e.g. `http://prometheus:9090/api/v1/write`. Credentials in the URL are redacted in the log. |
 | `LISTEN_ADDR` | `:8080` | |
-| `DB_PATH` | `/data/caparao.db` | SQLite file. Created and migrated on start. |
+| `DB_PATH` | `/data/catucai.db` | SQLite file. Created and migrated on start. |
 | `SYNC_INTERVAL` | `15m` | Go duration. A sync also runs at start. |
 
 ## Commands
@@ -113,7 +113,7 @@ docker compose up -d
 - The exporter listens on port 8080. In the app, set the server to e.g.
   `https://coffee.example.com` (behind a reverse proxy) and the same token.
 - Grafana is on `http://localhost:3000` (user `admin`, password from `.env`) with the
-  Prometheus datasource and the **Caparaó brews** dashboard provisioned: brews per day, yield /
+  Prometheus datasource and the **Catucaí brews** dashboard provisioned: brews per day, yield /
   dose, ratio and duration per brew, and the weight and flow curves (pick a brew in the `id`
   variable or zoom into it). The `mode` variable offers espresso, filter and French press.
 - Back up the `exporter-data` volume: it is the source of truth. Prometheus can be rebuilt from
@@ -151,7 +151,7 @@ HTTP server and the sync loop.
 
 ```mermaid
 flowchart TB
-    app["Caparaó app"] -->|"POST/GET /api/v1/brews, GET /healthz"| api
+    app["Catucaí app"] -->|"POST/GET /api/v1/brews, GET /healthz"| api
     subgraph exporter["timemore-dot-prometheus-exporter"]
         api["internal/api<br/>auth (constant time), 4 MiB limit, routing, access log"]
         brew["internal/brew<br/>contract validation (validates testdata/contract)"]
@@ -163,7 +163,7 @@ flowchart TB
         syncer --> store
         syncer --> rw
     end
-    store --- db[("caparao.db")]
+    store --- db[("catucai.db")]
     rw -->|"remote write 1.0"| prom[("Prometheus")]
     graf["Grafana"] --> prom
 ```
@@ -186,7 +186,7 @@ and are retried next time. A brew replaced while being sent keeps its newer vers
 ### Contract files
 
 `testdata/contract` is the canonical upload contract for this repository. A contract change
-starts here; the Caparaó app then bumps its pinned commit and updates itself to match.
+starts here; the Catucaí app then bumps its pinned commit and updates itself to match.
 
 ### Integration test
 
